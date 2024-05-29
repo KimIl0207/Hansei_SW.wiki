@@ -6,7 +6,7 @@
   * 공동환 교수님
 * Contributer
   * [한시원]()
-  * [신승준]()
+  * [신승준](https://github.com/SSJ0427/)
   * [전성재]()
   * [이일호](https://github.com/KimIl0207)
   * [조상현]()
