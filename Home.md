@@ -14,4 +14,4 @@
   * [오승윤]()
   * [유재웅]()
 
-https://github.com/hansei-it/
+[한세 IT](https://github.com/hansei-it/)
