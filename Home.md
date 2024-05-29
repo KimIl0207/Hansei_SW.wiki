@@ -12,6 +12,6 @@
   * [조상현](https://github.com/csh6779)
   * [박성현](https://github.com/park-02)
   * [오승윤](https://github.com/leezil)
-  * [유재웅]()
+  * [유재웅](https://github.com/jaewoongyoo)
 
 [한세 IT](https://github.com/hansei-it/)
