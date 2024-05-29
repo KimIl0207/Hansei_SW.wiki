@@ -10,8 +10,8 @@
   * [전성재](https://github.com/SeongJJ02)
   * [이일호](https://github.com/KimIl0207)
   * [조상현](https://github.com/csh6779)
-  * [박성현]()
+  * [박성현](https://github.com/park-02)
   * [오승윤]()
   * [유재웅]()
 
-[한세 IT](https://github.com/hansei-it/)
+https://github.com/hansei-it/
