@@ -2,7 +2,7 @@
 * 목차
 
   * [ESP 소개](#ESP32_소개)
-    * [ESP32 Devkit V1의 구성, 키트 구성품](##ESP32_Devkit_V1의_구성,_키트_구성품)
+    * [ESP32 Devkit V1의 구성, 키트 구성품](##ESP32_Devkit_V1의_구성_키트_구성품)
 
 ***
 # ESP32 소개
