@@ -3,11 +3,11 @@
 ***
 * 목차
 
-  * [ESP 소개](#esp32-소개)
+  * [ESP32란?](#esp32란)
     * [ESP32 Devkit V1의 구성, 키트 구성품](#esp32-devkit-v1의-구성-키트-구성품)
 
 ***
-# ESP32 소개
+# ESP32란?
 
 ![image](https://github.com/KimIl0207/Hansei_SW/assets/35211121/1ea137fd-3eb2-46a6-8f54-d2753f103f3f)
 
