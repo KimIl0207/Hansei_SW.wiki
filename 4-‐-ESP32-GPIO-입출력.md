@@ -208,16 +208,19 @@ PWM(Pulse Width Modulation)은 pulse(파형), width(폭), modulation(변조)의 
 
 # 실습[3]
 디지털 입력을 받아 LED를 켜고 끄는 실습
+***
 ## 준비물
 ![준비물](https://github.com/KimIl0207/Hansei_SW/assets/35211121/2b8e453a-41b9-4818-85bc-0ada2ea0fb35)
 
 ESP32, ESP32 확장 실드, LED 모듈, 버튼 모듈, 점퍼 케이블
+***
 ## 회로 연결
 ![회로](https://github.com/KimIl0207/Hansei_SW/assets/35211121/c910e37a-3bb0-419a-a6ea-1809773670b2)
 
 ESP32 확장 실드와 LED 모듈, 버튼 모듈을 연결한다.<br>
 LED 모듈은 D4와 대응되게, 버튼 모듈은 D33과 대응되도록 연결한다.
 각각 S:S, V:+, G:-로 연결해주면 된다.
+***
 ## 소스코드
 ```ruby
 const int buttonPin = 33; // 버튼 핀의 번호
@@ -244,11 +247,11 @@ void loop() {
 	}
 }
 ```
+버튼을 이용해 디지털 입력을 받고, LED를 조작할 수 있다.<br>
+디지털 입력은 HIGH 또는 LOW의 결과 값을 리턴한다. 즉 buttonState 변수는 HIGH 또는 LOW 값을 가지게 된다.<br>
+버튼이 눌렸다면 HIGH 상태, 눌리지 않았다면 LOW 상태로 HIGH일 때 LED가 켜지고 LOW일 때 꺼진다.
+***
 ## 결과 확인
 https://github.com/KimIl0207/Hansei_SW/assets/35211121/71316eef-6eab-407c-9cc9-02355427ff78
 
 버튼을 누르면 LED가 켜지고, 다시 한번 누르면 꺼지는 것을 확인할 수 있다.
-***
-버튼을 이용해 디지털 입력을 받고, LED를 조작할 수 있다.<br>
-디지털 입력은 HIGH 또는 LOW의 결과 값을 리턴한다. 즉 buttonState 변수는 HIGH 또는 LOW 값을 가지게 된다.<br>
-버튼이 눌렸다면 HIGH 상태, 눌리지 않았다면 LOW 상태로 HIGH일 때 LED가 켜지고 LOW일 때 꺼진다.
