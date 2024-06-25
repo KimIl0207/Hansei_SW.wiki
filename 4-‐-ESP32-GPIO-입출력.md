@@ -114,5 +114,37 @@ ESP32의 아날로그 전압은 0V~3.3V, 범위를 벗어나는 경우 손상 �
 # 실습[1]
      
 
+## 준비물
 
-            
+ESP32, ESP32 확장 실드, LED 모듈, 점퍼 케이블
+
+![image](https://github.com/KimIl0207/Hansei_SW/assets/163229907/dda31bde-1789-4b4e-be32-fe63b386e683)
+
+## 회로연결
+
+![image](https://github.com/KimIl0207/Hansei_SW/assets/163229907/9c4c7548-051b-4269-9e64-0697816f9bfe)
+
+* 외부 LED 연결 방법
+
+![image](https://github.com/KimIl0207/Hansei_SW/assets/163229907/aed92827-5b11-4c75-929b-01d85969f79d)
+
+## 소스코드
+```ruby
+const int ledPin = 4; //led 핀 번호 설정     
+// setup 함수는 리셋을 누르거나 보드에 전원을 공급할 때 한 번 실행     
+void setup(){    
+  pinMode(ledPin, OUTPUT);    
+}   
+  
+void loop() { // 반복 실행합니다.    
+  digitalWrite(ledPin, HIGH); // LED를 켭니다.    
+  delay(1000); // 1초 동안 대기합니다.     
+  digitalWrite(ledPin, LOW); // LED를 끕니다.     
+  delay(1000); // 1초 동안 대기합니다.       
+}
+```
+## 결과 확인
+
+https://github.com/KimIl0207/Hansei_SW/assets/163229907/46d42bd5-7b3f-45dd-a87a-49bbf85fb8d1
+
+
