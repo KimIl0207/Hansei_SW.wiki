@@ -118,7 +118,7 @@ ESP32의 아날로그 전압은 0V~3.3V, 범위를 벗어나는 경우 손상 �
 
 ESP32, ESP32 확장 실드, LED 모듈, 점퍼 케이블
 
-![image](https://github.com/KimIl0207/Hansei_SW/assets/163229907/dda31bde-1789-4b4e-be32-fe63b386e683)
+![image](https://github.com/KimIl0207/Hansei_SW/assets/163229907/864fb35c-4356-4041-b428-81a689924fe4)
 
 ## 회로연결
 
@@ -156,7 +156,7 @@ for문을 이용해서 LED가 서서히 밝아지고, 다시 서서히 어두워
 
 ESP32, ESP32 확장 실드, LED 모듈, 점퍼 케이블
 
-![image](https://github.com/KimIl0207/Hansei_SW/assets/163229907/dda31bde-1789-4b4e-be32-fe63b386e683)
+![image](https://github.com/KimIl0207/Hansei_SW/assets/163229907/ba501661-0fce-427b-94df-e0f609389063)
 
 ## 회로연결
 
