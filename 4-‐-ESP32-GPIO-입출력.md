@@ -130,10 +130,10 @@ ESP32, ESP32 확장 실드, LED 모듈, 점퍼 케이블
 
 ## 소스코드
 ```ruby
-const int ledPin = 4; //led 핀 번호 설정     
+const int ledPin = 4; //led 핀 번호 설정 이는 ESP32의 GPIO 4번 핀에 LED가 연결되어 있음을 의미합니다.     
 // setup 함수는 리셋을 누르거나 보드에 전원을 공급할 때 한 번 실행     
 void setup(){    
-  pinMode(ledPin, OUTPUT);    
+  pinMode(ledPin, OUTPUT); // GPIO 4번 핀을 출력 모드로 설정합니다.   
 }   
   
 void loop() { // 반복 실행합니다.    
