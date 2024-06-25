@@ -205,3 +205,47 @@ https://github.com/KimIl0207/Hansei_SW/assets/163229907/ccd024b7-11c2-4482-94cd-
 PWM(Pulse Width Modulation)은 pulse(파형), width(폭), modulation(변조)의 약자로 펄스 폭 변조를 말하는 것입니다. 이 기술은 주어진 시간 동안 신호의 HIGH(1) 상태와 LOW(0) 상태를 교대하여 아날로그적인 출력을 만들어냅니다. 이를 통해 신호에서 특정 시간 동안의 HIGH(1) 비율을 조절함으로써 아날로그적인 효과를 만들어내는 것입니다. 이 비율을 Duty Cycle이라고 하며, 이를 조절하여 LED의 밝기를 조절하거나 모터의 속도를 제어할 수 있습니다. PWM은 전력을 효율적으로 관리하고 장치를 효과적으로 제어하는 데 사용됩니다. 또한, PWM을 이용하여 LED가 깜빡거리는 것을 인지할 수 없는 주기로 켜고 끄면 LED의 밝기를 조절할 수 있습니다.  
        
 ![ㅎㅁㅎㅁㅎㅁㅎ](https://github.com/park-02/My_home/assets/163229907/0098b6cb-2bba-41f4-9664-7ddd29a35e61) 
+
+# 실습[3]
+디지털 입력을 받아 LED를 켜고 끄는 실습
+## 준비물
+ESP32, ESP32 확장 실드, LED 모듈, 버튼 모듈, 점퍼 케이블
+![준비물](https://github.com/KimIl0207/Hansei_SW/assets/35211121/2b8e453a-41b9-4818-85bc-0ada2ea0fb35)
+## 회로 연결
+![회로](https://github.com/KimIl0207/Hansei_SW/assets/35211121/c910e37a-3bb0-419a-a6ea-1809773670b2)
+ESP32 확장 실드와 LED 모듈, 버튼 모듈을 연결한다.
+LED 모듈은 D4와 대응되게, 버튼 모듈은 D33과 대응되도록 연결한다.
+각각 S:S, V:+, G:-로 연결해주면 된다.
+## 소스코드
+```ruby
+const int buttonPin = 33; // 버튼 핀의 번호
+const int ledPin = 4; // LED 핀 번호
+int buttonState = 0; // 버튼 상태를 읽기 위한 변수
+
+void setup() {
+	// LED 핀을 출력으로 초기화
+	pinMode(ledPin, OUTPUT);
+	// 푸시버튼 핀을 입력으로 초기화
+	pinMode(buttonPin, INPUT);
+}
+
+void loop() {
+	// 버튼의 상태를 읽습니다.
+	buttonState = digitalRead(buttonPin);
+	// 버튼이 눌렸는지 확인합니다. 그렇다면 buttonState는 LOW입니다.
+	if (buttonState == LOW) {
+	// LED 켜기
+	digitalWrite(ledPin, HIGH);
+}	else {
+	// LED 끄기
+	digitalWrite(ledPin, LOW);
+	}
+}
+```
+## 결과 확인
+버튼을 누르면 LED가 켜지고, 다시 한번 누르면 꺼지는 것을 확인할 수 있다.
+https://github.com/KimIl0207/Hansei_SW/assets/35211121/71316eef-6eab-407c-9cc9-02355427ff78
+***
+버튼을 이용해 디지털 입력을 받고, LED를 조작할 수 있다.<br>
+디지털 입력은 HIGH 또는 LOW의 결과 값을 리턴한다. 즉 buttonState 변수는 HIGH 또는 LOW 값을 가지게 된다.<br>
+버튼이 눌렸다면 HIGH 상태, 눌리지 않았다면 LOW 상태로 HIGH일 때 LED가 켜지고 LOW일 때 꺼진다.
