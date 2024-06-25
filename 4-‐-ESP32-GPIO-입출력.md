@@ -205,7 +205,7 @@ https://github.com/KimIl0207/Hansei_SW/assets/163229907/ccd024b7-11c2-4482-94cd-
 PWM(Pulse Width Modulation)은 pulse(파형), width(폭), modulation(변조)의 약자로 펄스 폭 변조를 말하는 것입니다. 이 기술은 주어진 시간 동안 신호의 HIGH(1) 상태와 LOW(0) 상태를 교대하여 아날로그적인 출력을 만들어냅니다. 이를 통해 신호에서 특정 시간 동안의 HIGH(1) 비율을 조절함으로써 아날로그적인 효과를 만들어내는 것입니다. 이 비율을 Duty Cycle이라고 하며, 이를 조절하여 LED의 밝기를 조절하거나 모터의 속도를 제어할 수 있습니다. PWM은 전력을 효율적으로 관리하고 장치를 효과적으로 제어하는 데 사용됩니다. 또한, PWM을 이용하여 LED가 깜빡거리는 것을 인지할 수 없는 주기로 켜고 끄면 LED의 밝기를 조절할 수 있습니다.  
        
 ![ㅎㅁㅎㅁㅎㅁㅎ](https://github.com/park-02/My_home/assets/163229907/0098b6cb-2bba-41f4-9664-7ddd29a35e61) 
-
+***
 # 실습[3]
 디지털 입력을 받아 LED를 켜고 끄는 실습
 ***
@@ -255,3 +255,48 @@ void loop() {
 https://github.com/KimIl0207/Hansei_SW/assets/35211121/71316eef-6eab-407c-9cc9-02355427ff78
 
 버튼을 누르면 LED가 켜지고, 다시 한번 누르면 꺼지는 것을 확인할 수 있다.
+***
+# 실습[4]
+가변 저항을 사용해 LED의 밝기를 조절하는 실습
+***
+## 준비물
+![준비물2](https://github.com/KimIl0207/Hansei_SW/assets/35211121/c79acd98-d4f8-44b6-b076-2bcf62e60dbd)
+
+ESP32, ESP32 확장 실드, LED 모듈, 가변 저항 모듈, 점퍼 케이블
+***
+## 회로 연결
+![회로2](https://github.com/KimIl0207/Hansei_SW/assets/35211121/9fa0d48e-5dc8-4df5-9cc6-5c78fe9bf6ed)
+
+ESP32 확장 실드와 LED 모듈, 가변 저항 모듈을 연결한다.<br>
+LED 모듈은 D4와 대응되게, 가변 저항 모듈은 D34과 대응되도록 연결한다.
+각각 S:S, V:+, G:-로 연결해주면 된다.<br>
+모듈과 핀 번호가 바뀐 것말고는 동일하다.
+***
+## 소스코드
+```ruby
+// 가변저항 모듈은 GPIO 34(아날로그 ADC1_CH6)에 연결
+const int potPin = 34;
+// LED 모듈은 GPIO 4에 연결
+const int ledPin = 4;
+// 가변저항 값을 저장하기 위한 변수
+int potValue = 0;
+
+void setup() {
+    pinMode(potPin, INPUT);
+    pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+    // 가변저항 값을 읽음
+    potValue = analogRead(potPin);
+    analogWrite(ledPin, map(potValue, 0, 4095, 0, 255));
+    delay(500);
+}
+```
+아날로그 입력은 0-4096의 값을 리턴한다. 즉, 가변 저항의 값을 가지는 potPin 또한 0-4096의 값을 가지게 되는 것이다.<br>
+ESP32 Devkit에서 아날로그 입력으로 쓸 수 있는 핀은 좌측 VP-D13, 우측 D4-D15로 꽤 많은 핀을 사용할 수 있다.
+***
+## 결과 확인
+https://github.com/KimIl0207/Hansei_SW/assets/35211121/184de345-7f9d-41ce-81ff-ce38e80e2cdc
+
+모듈을 조작해 입력값을 조절하는 대로 LED의 밝기가 조절되는 것을 확인할 수 있다.
