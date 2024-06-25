@@ -147,4 +147,51 @@ void loop() { // 반복 실행합니다.
 
 https://github.com/KimIl0207/Hansei_SW/assets/163229907/46d42bd5-7b3f-45dd-a87a-49bbf85fb8d1
 
+* 실행한 결과 LED가 1초 간격으로 켜지고 꺼지는 것을 확인할 수 있습니다.
+
+# 실습[2]
+for문을 이용해서 LED가 서서히 밝아지고, 다시 서서히 어두워지는 실습
+
+## 준비물
+
+ESP32, ESP32 확장 실드, LED 모듈, 점퍼 케이블
+
+![image](https://github.com/KimIl0207/Hansei_SW/assets/163229907/dda31bde-1789-4b4e-be32-fe63b386e683)
+
+## 회로연결
+
+![image](https://github.com/KimIl0207/Hansei_SW/assets/163229907/9c4c7548-051b-4269-9e64-0697816f9bfe)
+
+* 외부 LED 연결 방법
+
+![image](https://github.com/KimIl0207/Hansei_SW/assets/163229907/aed92827-5b11-4c75-929b-01d85969f79d)
+
+## 소스코드
+```ruby
+ const int ledPin = 4;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+  // LED를 점차 밝기 증가.
+  for (int i = 0; i <= 255; i++) {
+    analogWrite(ledPin, i); // PWM 신호를 사용하여 LED의 밝기를 조절합니다.
+    delay(15);
+  }
+  
+  // LED를 점차 밝기 감소.
+  for (int i = 255; i >= 0; i--) {
+    analogWrite(ledPin, i); // PWM 신호를 사용하여 LED의 밝기를 조절합니다.
+    delay(15);
+  }
+}
+```
+
+## 결과 확인
+
+https://github.com/KimIl0207/Hansei_SW/assets/163229907/ccd024b7-11c2-4482-94cd-3e9c2a75bcb8
+
+* PWM을 통해 LED의 밝기를 조절하여, 코드를 실행하면 LED가 서서히 밝아지고, 서서히 어두워지는 것을 확인할 수 있습니다.
 
