@@ -216,6 +216,7 @@ void loop() {
 ## web server를 활용한 DH11 온습도 표시 (3)
 
 > 이번 실습의 준비물과 연결법을 먼저 알아보자
+> 이번 실습은 아두이노 IDE만을 사용한 온습도 표시와 web server를 활용한 DH11 온습도 표시를 진행 할 것이다.
 
 ![image](https://github.com/KimIl0207/Hansei_SW/assets/163997749/00489231-271d-4b14-bb54-81eeb9401e77)
 
@@ -224,6 +225,8 @@ void loop() {
 실습 코드를 작성하기 전에 DHT sensor library를 설치해주자
 
 ![image](https://github.com/KimIl0207/Hansei_SW/assets/163997749/290d1a01-6fb6-4796-8d4b-0387dc43b0a0)
+
+## 아두이노 IDE만을 사용한 온습도 표시
 
 (코드)
 
@@ -258,7 +261,7 @@ void loop() {
 
 ***
 
-## web server를 활용한 DH11 온습도 표시 (4)
+## web server를 활용한 DH11 온습도 표시
 
 > 웹서버를 이용한 온습도 실습 이전에 먼저 아두이노 IDE 자체만으로 실행해보자
 
