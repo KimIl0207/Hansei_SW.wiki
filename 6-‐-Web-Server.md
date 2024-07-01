@@ -62,9 +62,11 @@ void loop() {
   server.handleClient(); // Client의 요청을 처리합니다.
 }
 ```
+> Wi-Fi 연결 후 IP 주소 받기
 
-![image](https://github.com/KimIl0207/Hansei_SW/assets/163997749/f9a9b0b3-a284-4d56-b599-1f5210b52b4b)
+![image](https://github.com/KimIl0207/Hansei_SW/assets/163997749/4932c938-0e94-4186-89b1-c88fd3451383)
 
+> 간단한 웹 서버 실행 결과
 
 ![image](https://github.com/KimIl0207/Hansei_SW/assets/163997749/6db95c52-f7bf-48a2-b2bd-363fe319d65c)
 
