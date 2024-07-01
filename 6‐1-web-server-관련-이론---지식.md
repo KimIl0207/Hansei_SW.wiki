@@ -82,7 +82,7 @@
 * **정의**: 사용자가 직접 상호작용하는 웹사이트나 애플리케이션의 사용자 인터페이스(UI) 부분
 * **기능** : 웹사이트의 구조, 스타일, 동작을 구현
 * **종류**: UI/UX 디자인, HTML/CSS, JavaScirpt, 프레임워크                
-#### html / http
+### html / http
 * html: "Hyper Text Markup Language" 의 줄임말로 웹페이지의 구조를 정의하는 웹을 위한 마크업 언어이다.          
 * http: "HyperText Transfer Protocol"의 약자로 하이퍼텍스트를 빠르게 교환하기 위한 프로토콜 일종
   서버와 클라이언트 사이에서 어떻게 메세지 교환 할지를 정해 놓은 규칙  
