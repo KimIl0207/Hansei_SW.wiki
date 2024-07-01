@@ -7,6 +7,7 @@
   * 아두이노 IDE만을 사용한 온습도 표시
   * web server를 활용한 DH11 온습도 표시
 
+***
 
 ## web server를 활용한 활용한 내부 LED 점등 (1)
 
@@ -138,15 +139,125 @@ void loop() {
 }
 ```
 
+***
 
-## web server를 활용한 DH11 온습도 표시 (4)
+## web server를 활용한 활용한 내부 LED 점등2 (2)
 
-![image](https://github.com/KimIl0207/Hansei_SW/assets/163997749/1dbab6b6-1813-4256-bc39-20af1bc44f4d)
+코드를 작성하고 실행하기 이전에, ESPAsyncWebServer 라이브러리를 설치해준다.
+
+![image](https://github.com/KimIl0207/Hansei_SW/assets/163997749/2d04194b-14e1-4bc4-beaa-f7be75d12eb3)
+
+(코드)
+
+```C
+#include <WiFi.h>
+#include <AsyncTCP.h>
+#include <ESPAsyncWebServer.h>
+
+const char* ssid = "전성재의 iPhone";          // WiFi 네트워크 이름
+const char* password = "banted132564!";  // WiFi 비밀번호
+
+String output2State = "off";  // GPIO 핀의 초기 상태
+const int output2 = 2;        // GPIO 핀 번호
+
+AsyncWebServer server(80);    // 서버 포트 설정
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(output2, OUTPUT);   // GPIO 핀을 출력으로 설정
+  digitalWrite(output2, LOW); // 초기 상태를 LOW로 설정
+
+  // WiFi에 연결
+  WiFi.begin(ssid, password);
+  Serial.print("WiFi 연결 중");
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+  Serial.println("");
+  Serial.print("연결된 WiFi 네트워크: ");
+  Serial.println(WiFi.SSID());
+  Serial.print("IP 주소: ");
+  Serial.println(WiFi.localIP());
+
+  // 루트 경로 설정
+  server.on("/", HTTP_GET, [](AsyncWebServerRequest *request) {
+    String message = "GPIO 2 현재 상태: " + output2State;
+    request->send(200, "text/plain; charset=utf-8", message);  // Content-Type에 charset=utf-8 추가
+  });
+
+  // GPIO 핀 ON 설정 경로
+  server.on("/2/on", HTTP_GET, [] (AsyncWebServerRequest *request) {
+    Serial.println("GPIO 2 ON");
+    output2State = "on";
+    digitalWrite(output2, HIGH);
+    String message = "GPIO 2 변경됨: ON";
+    request->send(200, "text/plain; charset=utf-8", message);  // Content-Type에 charset=utf-8 추가
+  });
+
+  // GPIO 핀 OFF 설정 경로
+  server.on("/2/off", HTTP_GET, [] (AsyncWebServerRequest *request) {
+    Serial.println("GPIO 2 OFF");
+    output2State = "off";
+    digitalWrite(output2, LOW);
+    String message = "GPIO 2 변경됨: OFF";
+    request->send(200, "text/plain; charset=utf-8", message);  // Content-Type에 charset=utf-8 추가
+  });
+
+  server.begin();  // 웹 서버 시작
+}
+
+void loop() {
+}
+```
+
+***
+
+## web server를 활용한 DH11 온습도 표시 (3)
+
+이번 실습의 준비물과 연결법을 먼저 알아보자
+
+![image](https://github.com/KimIl0207/Hansei_SW/assets/163997749/00489231-271d-4b14-bb54-81eeb9401e77)
 
 해당 사진에 나온듯이 보드에 DH11 센서를 연결하여 준비해주자.
 
 실습 코드를 작성하기 전에 DHT sensor library를 설치해주자
 
-![image](https://github.com/KimIl0207/Hansei_SW/assets/163997749/8b5ff3ec-e7f2-4eb1-8614-6e71b757abf8)
+![image](https://github.com/KimIl0207/Hansei_SW/assets/163997749/290d1a01-6fb6-4796-8d4b-0387dc43b0a0)
 
-설치가 완료되었으면 아두이노 IDE에서 아래 코드를 작성해보자.
+(코드)
+
+```C
+#include <DHT.h>
+
+#define DHTPIN 18          // DHT11 센서에 연결된 핀 번호
+#define DHTTYPE DHT11     // DHT 센서 유형
+
+DHT dht(DHTPIN, DHTTYPE);
+
+void setup() {
+  Serial.begin(115200);
+  dht.begin();
+}
+
+void loop() {
+  delay(2000);  // 2초마다 센서 값을 읽습니다.
+
+  // 온도 및 습도 값 읽기
+  float temperature = dht.readTemperature();
+  float humidity = dht.readHumidity();
+
+  // 센서 값 출력
+  Serial.print("온도: ");
+  Serial.print(temperature);
+  Serial.print(" °C, 습도: ");
+  Serial.print(humidity);
+  Serial.println(" %");
+}
+```
+
+***
+
+## web server를 활용한 DH11 온습도 표시 (4)
+
+
