@@ -1,7 +1,7 @@
 
 
 
-* 실습 예제
+**실습 예제**
 
 * web server를 활용한 활용한 내부 LED 점등
   * web server를 활용한 활용한 내부 LED 점등
