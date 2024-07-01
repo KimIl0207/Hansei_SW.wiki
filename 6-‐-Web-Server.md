@@ -13,7 +13,7 @@
 
 이번 예제는 ESP32의 내장 LED를 제어하는 웹페이지를 구현하는 실습이다.
 
-코드를 작성하고 실행하기 이전에, ESPAsyncWebSrv 라이브러리를 설치해준다.
+> 코드를 작성하고 실행하기 이전에, ESPAsyncWebSrv 라이브러리를 설치해준다.
 
 ![image](https://github.com/KimIl0207/Hansei_SW/assets/163997749/23e0e4a4-8a81-447d-8a04-5c0b5efd675d)
 
@@ -143,7 +143,7 @@ void loop() {
 
 ## web server를 활용한 활용한 내부 LED 점등2 (2)
 
-코드를 작성하고 실행하기 이전에, ESPAsyncWebServer 라이브러리를 설치해준다.
+> 코드를 작성하고 실행하기 이전에, ESPAsyncWebServer 라이브러리를 설치해준다.
 
 ![image](https://github.com/KimIl0207/Hansei_SW/assets/163997749/2d04194b-14e1-4bc4-beaa-f7be75d12eb3)
 
