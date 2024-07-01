@@ -1,6 +1,8 @@
 
 **실습 예제**
 
+* 간단한 웹 서버
+
 * web server를 활용한 활용한 내부 LED 점등
   * web server를 활용한 활용한 내부 LED 점등
   * web server를 활용한 활용한 내부 LED 점등2
@@ -12,6 +14,61 @@
 ***
 
 # 실습예제
+
+## 간단한 웹 서버
+
+(코드)
+
+```C
+#include <WiFi.h>       //Wi-Fi 라이브러리를 포함합니다.
+#include <WebServer.h>  // WebServer 라이브러리를 포함합니다.
+
+const char* ssid = "SK_WiFiGIGA088B";    // 연결할 Wi-Fi의 SSID를 입력합니다.
+const char* password = "1702094758";     // Wi-Fi의 비밀번호를 입력합니다.
+// 포트 번호80을 사용하여 WebServer 객체를 생성합니다.
+WebServer server(80);
+
+void handleRoot() {
+  //"/" 경로에 대한 요청을 처리하는 핸들러 함수입니다.
+  server.send(200, "text/plain", "HellofromESP32!");
+}
+
+void setup() {
+  Serial.begin(115200); // 시리얼 통신을 초기화합니다.
+
+  WiFi.begin(ssid, password); // WiFi에 연결합니다.
+  Serial.println("Connected to WiFi");
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(1000);
+    Serial.print(".");
+  }
+  //"/" 경로에 대한 요청을 handleRoot() 함수로 처리합니다.
+  server.on("/", handleRoot);
+  // Wi-Fi 연결이 완료될 때까지 대기합니다.
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+
+  Serial.println("");
+  Serial.println("WiFi connected.");
+  Serial.println("IP address:");
+  Serial.println(WiFi.localIP()); // Wi-Fi의 로컬IP 주소를 출력합니다.
+
+  server.begin(); // 서버를 시작합니다.
+}
+
+void loop() {
+  server.handleClient(); // Client의 요청을 처리합니다.
+}
+```
+
+![image](https://github.com/KimIl0207/Hansei_SW/assets/163997749/f9a9b0b3-a284-4d56-b599-1f5210b52b4b)
+
+
+![image](https://github.com/KimIl0207/Hansei_SW/assets/163997749/6db95c52-f7bf-48a2-b2bd-363fe319d65c)
+
+
 
 ## web server를 활용한 활용한 내부 LED 점등 (1)
 
