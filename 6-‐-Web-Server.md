@@ -8,6 +8,8 @@
   * web server를 활용한 DH11 온습도 표시
 
 
+web server를 활용한 DH11 온습도 표시
+
 ![image](https://github.com/KimIl0207/Hansei_SW/assets/163997749/1dbab6b6-1813-4256-bc39-20af1bc44f4d)
 
 해당 사진에 나온듯이 보드에 DH11 센서를 연결하여 준비해주자.
