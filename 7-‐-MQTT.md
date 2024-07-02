@@ -66,7 +66,6 @@ void loop() {
   delay(1000);                           // 1초 대기
 }
 
-![초음파센서 결과값](https://github.com/KimIl0207/Hansei_SW/assets/91441630/3d6bfb3b-6a7b-46b3-86e2-904b900db143)
 
 
 ***
