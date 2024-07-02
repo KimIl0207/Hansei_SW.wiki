@@ -177,7 +177,7 @@ float readUltrasonicSensor() {
 ```
 ***
 # 능동 부저
-![image](https://github.com/KimIl0207/Hansei_SW/assets/91441630/b8e25e2e-01da-4d79-a6a4-89c7986ef6e1)
+![image](https://github.com/KimIl0207/Hansei_SW/assets/91441630/1e3e5879-a521-4355-bb16-b6dd0570d23b)
 
 부저를 통해 소리를 낼 수 있다. 자체적인 진동체를 가지고 있어서 전원만 들어온다면 소리가 난다.<br>
 아래의 코드를 실행하면 장치에 전원이 들어온다.
