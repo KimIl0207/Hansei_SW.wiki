@@ -9,7 +9,7 @@
 # MQTT
 ![image](https://github.com/KimIl0207/Hansei_SW/assets/91441630/0befc1ce-5e27-4675-a1b2-65e153905f82)
 
-* MQTT(Message Queuing Telemetry Transport)는 저대역폭 환경에서 M2M(Machine to Machine) 원격 측정을 위해 설계된 ISO 표준 발행 구독 기반의 메시징 프로토콜이다.<br>
+MQTT(Message Queuing Telemetry Transport)는 저대역폭 환경에서 M2M(Machine to Machine) 원격 측정을 위해 설계된 ISO 표준 발행 구독 기반의 메시징 프로토콜이다.<br>
 MQTT의 특징은 다음과 같다.
 * 최소한의 리소스가 필요하므로 가볍고 효율적임
 * 무수한 디바이스에 연결할 수 있는 확장성
