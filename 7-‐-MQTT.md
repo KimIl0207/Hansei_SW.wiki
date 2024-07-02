@@ -17,7 +17,14 @@ MQTT의 특징은 다음과 같다.
 * 신뢰할 수 있는 연결과 소요 시간을 통한 신뢰성
 * 손쉬운 암호화와 최신 인증 프로토콜을 사용한 보안
 * 다양한 개발언어 클라이언트의 우수한 지원 능력
+
+## publish/subscribe
+
+Pub : 주제(topic)에 발행하는 동작을 나타냅니다.    
+Sub : 관심 주제(topic)를 구독(subscribe) 하여 해당 주제로 발행된 메시지를 수신하는 동작을 나타냅니다.
+
 ***
+
 # 초음파 센서
 ![image](https://github.com/KimIl0207/Hansei_SW/assets/91441630/5ee10959-efa9-4ca2-afb5-cfaf0c4383f7)
 
