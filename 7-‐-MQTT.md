@@ -28,9 +28,9 @@ Sub : 관심 주제(topic)를 구독(subscribe) 하여 해당 주제로 발행�
 # 초음파 센서
 ![image](https://github.com/KimIl0207/Hansei_SW/assets/91441630/5ee10959-efa9-4ca2-afb5-cfaf0c4383f7)
 
-초음파 센서를 통해 물체와의 거리를 측정할 수 있다. 아래의 코드를 실행 후 센서의 감지 범위에 물체를 이리저리 움직이면 1초 단위로 거리를 측정해 시리얼 모니터에 출력된다. XX:XX:XX.XXX(시간) -> 거리: X.XX(cm) X.XX(inch) 형식의 결과가 출력되었다.
+초음파 센서를 통해 물체와의 거리를 측정할 수 있다. 아래의 코드를 실행 후 센서의 감지 범위에 물체를 이리저리 움직이면 1초 단위로 거리를 측정해 시리얼 모니터에 출력된다.
 
-```C++
+```C
 const int trigPin = 12;  // 초음파 센서의 트리거 핀
 const int echoPin = 14;  // 초음파 센서의 에코 핀
 
@@ -65,12 +65,23 @@ void loop() {
   
   delay(1000);                           // 1초 대기
 }
+```
+![초음파센서 결과값](https://github.com/KimIl0207/Hansei_SW/assets/91441630/83509934-92d5-451b-994e-5bf77955d4e8)
 
-결과
 
-***
+위와 같이 초음파 센서가 거리를 측정하고 그 값을 시리얼 모니터에 출력한다.
+
+
+---
 ## 초음파 센서 Publisher
-```C++
+
+MQTT 통신 관련 기능을 제공해줄 라이브러리를 설치한다.
+
+![publisher](https://github.com/KimIl0207/Hansei_SW/assets/91441630/09d96986-e2c4-4f51-afa3-805ce4fff18f)
+
+설치한 후 아래와 같은 코드를 업로드하여 핸드폰으로 결과를 볼 수 있다.
+```C
+
 #include <WiFi.h>          //Wi-Fi 연결 관련 라이브러리
 #include <PubSubClient.h>  //MQTT 프로토콜을 사용하기 위한 라이브러리
 
@@ -178,6 +189,13 @@ float readUltrasonicSensor() {
   return distance;
 }
 ```
+
+결과를 보기 위한 IoT MQTT Panel 앱을 다운받는다.
+
+![KakaoTalk_20240702_170837377](https://github.com/KimIl0207/Hansei_SW/assets/91441630/e16bbf4e-0955-4d1f-bf78-d7988d562855)
+
+
+
 ***
 # 능동 부저
 ![image](https://github.com/KimIl0207/Hansei_SW/assets/91441630/1e3e5879-a521-4355-bb16-b6dd0570d23b)
