@@ -251,7 +251,7 @@ https://github.com/KimIl0207/Hansei_SW/assets/91441630/f14b2e4a-df18-4377-bb9f-3
 ***
 ## 부저 상태 Subscriber
 
-아래의 코드로 부저도 Publisher를 실습해보겠다. 
+아래의 코드로 Subscriber를 실습해보겠다. 
 ```C
 #include <WiFi.h>
 #include <PubSubClient.h>
