@@ -5,6 +5,7 @@
     * [초음파 센서 Publisher](#초음파-센서-publisher)
   * [능동 부저](#능동-부저)
     * [부저 상태 Subscriber](#부저-상태-subscriber)
+  * [QoS](#qos)
 ***
 # MQTT
 ![image](https://github.com/KimIl0207/Hansei_SW/assets/91441630/0befc1ce-5e27-4675-a1b2-65e153905f82)
