@@ -5,7 +5,7 @@
     * [초음파 센서 Publisher](#초음파-센서-publisher)
   * [능동 부저](#능동-부저)
     * [능동 부저 Subscriber](#능동-부저-subscriber)
----
+***
 # MQTT
 ![image](https://github.com/KimIl0207/Hansei_SW/assets/91441630/0befc1ce-5e27-4675-a1b2-65e153905f82)
 
@@ -17,7 +17,7 @@ MQTT의 특징은 다음과 같다.
 * 신뢰할 수 있는 연결과 소요 시간을 통한 신뢰성
 * 손쉬운 암호화와 최신 인증 프로토콜을 사용한 보안
 * 다양한 개발언어 클라이언트의 우수한 지원 능력
----
+***
 # 초음파 센서
 ![image](https://github.com/KimIl0207/Hansei_SW/assets/91441630/5ee10959-efa9-4ca2-afb5-cfaf0c4383f7)
 
@@ -58,7 +58,7 @@ void loop() {
   
   delay(1000);                           // 1초 대기
 }
----
+***
 ## 초음파 센서 Publisher
 ```C++
 #include <WiFi.h>          //Wi-Fi 연결 관련 라이브러리
@@ -168,21 +168,22 @@ float readUltrasonicSensor() {
   return distance;
 }
 ```
----
+***
 # 능동 부저
 ![image](https://github.com/KimIl0207/Hansei_SW/assets/91441630/b8e25e2e-01da-4d79-a6a4-89c7986ef6e1)
 
 * 부저를 통해 소리를 낼 수 있다. 자체적인 진동체를 가지고 있어서 전원만 들어온다면 소리가 난다.<br>
 아래의 코드를 실행하면 장치에 전원이 들어온다.
----
+***
 ## 능동 부저 Subscriber
 
+# QoS
 ***
  QoS(Quality of Service, 서비스 품질)는 MQTT의 특징 중 하나인 신뢰성과 연관되어 있다. 응용 프로그램, 사용자, 데이터 흐름 등에 우선 순위를 정하여 데이터 전송에 특정 수준의 성능을 보장하기 위한 능력인 QoS Level이 존재한다.
 QoS Level은 아래의 3가지로 정의한다.
 * QoS 0 : At most once - Fire & Forgot
 QoS Level 0에서는 메시지를 전송(Publish)한 뒤, Publish Event를 잊는다. 즉, 전송한 메시지를 관리하지 않기 때문에 한번에 전송이 성공하지 않는다면 재전송 등이 발생하지 않으며 Publish Event가 실패하는 것으로 통신이 마무리 된다.
-* QoS1 : At least once
+* QoS 1 : At least once
 QoS Level 1에서는 전송(Publish)한 메시지가 최소 1회 전달된다. 일반적인 경우, 1번 메시지를 보내게 되며 Publish를 한 Client는 PUBACK packet을 받음으로써 전송한 메시지가 정상적으로 전달되었음을 알게 된다. 하지만, 메시지를 전송한 Client가 PUBACK을 받지 못하는 경우, Client는 Publish가 실패했다고 판단하여 QoS Level의 기준에 맞춰 다시 한번 메시지를 전송하게 된다. 이 때, 메시지를 수신하는 대상은 동일한 메시지를 2번 전달받게 되는 경우가 발생하기 때문에 QoS Level 1에서는 최소 1번 메시지가 전달되는 상황이 발생한다.
 * QoS 2: Exactly once
 QoS Level 2에서는 PUBACK의 과정을 3-Way Hand Shaking하여 통신으로 주고받는 메시지가 정확하게 1번만 발생하도록 하였다. QoS Level 1에서는 Publish <-> PUBACK의 이벤트로 메시지의 전송과 전송 완료에 대한 이벤트를 구분하게 되었다. 하지만, QoS Level 2에서는 MQTT Broker가 메시지의 정상 수신 및 발신 여부를 확인함으로써 1회의 통신이 가능하도록 강제하고 있다. Client가 메시지를 Publish 하고, Broker는 이 메시지를 수신자에게 전달한다. Broker는 Client에게 메시지가 전달되었음을 알리는 PUBREC(Publish Recevied) 이벤트를 보낸다. PUBREC 이벤트를 catch한 Client는 다시 Broker에 PUBREL(Publish Release) 메시지를 보내서 Broker에서 저장 중이던 메시지를 삭제한다. 마지막으로 메시지를 정상종료 한 뒤, PUBCOMPLETE 이벤트로 해당 통신을 종료한다.
