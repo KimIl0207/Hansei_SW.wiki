@@ -4,7 +4,7 @@
   * [초음파 센서](#초음파-센서)
     * [초음파 센서 Publisher](#초음파-센서-publisher)
   * [능동 부저](#능동-부저)
-    * [능동 부저 Subscriber](#능동-부저-subscriber)
+    * [부저 상태 Subscriber](#부저-상태-subscriber)
 ***
 # MQTT
 ![image](https://github.com/KimIl0207/Hansei_SW/assets/91441630/0befc1ce-5e27-4675-a1b2-65e153905f82)
@@ -29,6 +29,7 @@ Sub : 관심 주제(topic)를 구독(subscribe) 하여 해당 주제로 발행�
 ![image](https://github.com/KimIl0207/Hansei_SW/assets/91441630/5ee10959-efa9-4ca2-afb5-cfaf0c4383f7)
 
 초음파 센서를 통해 물체와의 거리를 측정할 수 있다. 아래의 코드를 실행 후 센서의 감지 범위에 물체를 이리저리 움직이면 1초 단위로 거리를 측정해 시리얼 모니터에 출력된다.
+
 
 ```C
 const int trigPin = 12;  // 초음파 센서의 트리거 핀
@@ -74,6 +75,7 @@ void loop() {
 
 ---
 ## 초음파 센서 Publisher
+
 
 MQTT 통신 관련 기능을 제공해줄 라이브러리를 설치한다.
 
@@ -194,16 +196,168 @@ float readUltrasonicSensor() {
 
 ![KakaoTalk_20240702_170837377](https://github.com/KimIl0207/Hansei_SW/assets/91441630/e16bbf4e-0955-4d1f-bf78-d7988d562855)
 
+앱 실행 후 초음파센서 패널을 생성한다.
+
+<img src="https://github.com/KimIl0207/Hansei_SW/assets/91441630/5528c5d5-f05c-4130-92ef-fcadb8807d48" width="300" height="600"/>
+<img src="https://github.com/KimIl0207/Hansei_SW/assets/91441630/d0ce3c62-ce3e-48f1-a1ed-1607807dab82" width="300" height="600"/>
+<img src="https://github.com/KimIl0207/Hansei_SW/assets/91441630/3b501c5d-8e8f-472a-8e76-ae7374a955bd" width="300" height="600"/>
+<img src="https://github.com/KimIl0207/Hansei_SW/assets/91441630/bfee6197-4741-46cb-9210-5f36dd359b90" width="300" height="600"/>
+
+
+패널을 생성 한 후 센서 값을 표시해줄 텍스트 위젯을 생성한다.
+ 
+<img src="https://github.com/KimIl0207/Hansei_SW/assets/91441630/f28a77df-6711-421d-b59f-a0e716642c8f" width="300" height="600"/>
+<img src="https://github.com/KimIl0207/Hansei_SW/assets/91441630/c2f1dfe7-6101-40f6-b400-5881ada19517" width="300" height="600"/>
+
+
+아래와 같이 센서 값이 핸드폰에 출력이 된다.
+
+
+<img src="https://github.com/KimIl0207/Hansei_SW/assets/91441630/7e1246cd-2d40-4af6-a0c5-e2e8f1e568a8" width="300" height="600"/>
 
 
 ***
 # 능동 부저
-![image](https://github.com/KimIl0207/Hansei_SW/assets/91441630/1e3e5879-a521-4355-bb16-b6dd0570d23b)
+<img src="https://github.com/KimIl0207/Hansei_SW/assets/91441630/1e3e5879-a521-4355-bb16-b6dd0570d23b" width="300" height="300"/>
 
 부저를 통해 소리를 낼 수 있다. 자체적인 진동체를 가지고 있어서 전원만 들어온다면 소리가 난다.<br>
 아래의 코드를 실행하면 장치에 전원이 들어온다.
+
+```C
+const int buzzerPin = 2; //led 핀 번호 설정
+ 
+void setup (){
+  pinMode (buzzerPin,OUTPUT );//buzzerPin 을 출력으로 설정
+}
+ 
+void loop (){
+  digitalWrite (buzzerPin, HIGH ); //buzzerPin 에 HIGH 값 쓰기
+  delay (500 ); // 0.5 초 기다리기
+  digitalWrite (buzzerPin, LOW ); //buzzerPin 에 LOW 값 쓰기
+  delay (1000 ); // 1 초 기다리기
+}
+digitalWrite(buzzerPin, HIGH); : buzzerPin에 HIGH(전압이 가해진 상태)를 설정하여 부저를 켭니다.   
+delay(500);: 0.5초 동안 기다립니다.   
+digitalWrite(buzzerPin, LOW); : buzzerPin에 LOW(전압이 가해지지 않은 상태)를 설정하여 부저를 끕니다.   
+delay(1000); : 1초 동안 기다립니다. 
+```
+
+아래와 같이 코드를 실행하면 부저가 일정 간격으로 소리를 내고 멈추기를 반복한다.
+
+https://github.com/KimIl0207/Hansei_SW/assets/91441630/f14b2e4a-df18-4377-bb9f-3d6bfbdf4b6a
+
+
 ***
-## 능동 부저 Subscriber
+## 부저 상태 Subscriber
+
+아래의 코드로 부저도 Publisher를 실습해보겠다. 
+```C
+#include <WiFi.h>
+#include <PubSubClient.h>
+ 
+const char* ssid = "sh";
+const char* password = "11223344";
+
+const char* mqtt_server = "test.mosquitto.org";
+const int mqttPort = 1883 ;
+const char * mqttTopic = "user/esp32/buzzer"; // 사용자에 맞게 변경
+const int buzzerPin = 2 ; // 부저에 연결된 GPIO 핀 번호
+ 
+WiFiClient espClient;
+PubSubClient client(espClient);
+
+void setup_wifi() {
+  delay(10);
+  // Wi-Fi 네트워크에 연결 시작
+  Serial.println();
+  Serial.print("연결 중인 Wi-Fi: ");
+  Serial.println(ssid);
+
+  WiFi.begin(ssid, password);
+
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+
+  Serial.println("");
+  Serial.println("Wi-Fi 연결됨");
+  Serial.println("IP 주소: ");
+  Serial.println(WiFi.localIP());
+}
+ 
+void setup(){
+    // 시리얼 통신 초기화
+  Serial.begin(115200);
+  // Wi-Fi 연결 설정
+  setup_wifi();
+
+  client.setServer(mqtt_server, mqttPort);
+  client.setCallback(callback);
+ 
+  // 부저 핀을 출력 모드로 설정
+  pinMode(buzzerPin,OUTPUT);
+}
+ 
+void loop(){
+  if(!client.connected()){
+    reconnect();
+  }
+  client.loop();//MQTT 클라이언트를 유지하기 위해 호출
+}
+ 
+void callback(char*topic , byte *payload , unsigned int length){
+  Serial.print("Receivedmessage: ");
+  Serial.print(topic);
+  Serial.print(" ");
+  for(int i = 0 ; i <length;i++){
+    Serial.print((char)payload[i]);
+  }
+  Serial.println();
+ 
+  if(strcmp(topic, mqttTopic)== 0){
+    if(payload[0] == '1'){
+     // 부저를 켜는 코드 작성
+     digitalWrite(buzzerPin, HIGH); 
+    }else if(payload[0] == '0'){
+     // 부저를 끄는 코드 작성
+     digitalWrite(buzzerPin, LOW); 
+    }
+  }
+}
+ 
+void reconnect(){
+  while(!client.connected()){
+    Serial.print("Connectingto MQTT Broker...");
+   String clientId = "ESP32Client-";
+   clientId += String(random(0xffff), HEX);
+    if(client.connect(clientId.c_str())){
+     Serial.println("Connected to MQTT Broker");
+     client.subscribe(mqttTopic);
+    }else {
+     Serial.print("Failed, rc=");
+     Serial.print(client.state());
+     Serial.println("Retrying in 5 seconds...");
+     delay(5000);
+    }
+  }
+}
+```
+초음파센서에 부저를 추가하겠다.
+
+<img src="https://github.com/KimIl0207/Hansei_SW/assets/91441630/2b2ae55d-3937-4075-9ed9-cbb5d624c9f8" width="300" height="600"/>
+<img src="https://github.com/KimIl0207/Hansei_SW/assets/91441630/3f67fd38-8b7b-4d1d-97cd-b6f2d690b4c8" width="300" height="600"/>
+
+아래와 같이 부저가 생성되면 패널을 생성한다.
+
+<img src="https://github.com/KimIl0207/Hansei_SW/assets/91441630/da9dd6df-4ca7-4277-9e4f-ad9a4439522b" width="300" height="600"/>
+<img src="https://github.com/KimIl0207/Hansei_SW/assets/91441630/38b1fef2-427f-478c-b0b8-438816a6bc75" width="300" height="600"/>
+<img src="https://github.com/KimIl0207/Hansei_SW/assets/91441630/c8616545-b50c-435e-a147-3c918c0e5374" width="300" height="600"/>
+
+부저 패널의 생성한 뒤 스위치를 이용하여 실행할 수 있다.
+
+https://github.com/KimIl0207/Hansei_SW/assets/91441630/ceb9f532-7524-46bd-84b2-2482cfbe95e3
+
 
 # QoS
 ***
