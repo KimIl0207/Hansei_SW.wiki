@@ -2,9 +2,9 @@
 
   * [MQTT](#mqtt)
   * [초음파 센서](#초음파-센서)
-    * [초음파 센서 Pushlisher](#초음파-센서-pushlisher)
+    * [초음파 센서 Publisher](#초음파-센서-publisher)
   * [능동 부저](#능동-부저)
-    * [능동 부저 Subcriber](#능동-부저-subcriber)
+    * [능동 부저 Subscriber](#능동-부저-subscriber)
 ---
 # MQTT
 ![image](https://github.com/KimIl0207/Hansei_SW/assets/91441630/0befc1ce-5e27-4675-a1b2-65e153905f82)
