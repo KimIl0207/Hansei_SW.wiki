@@ -11,6 +11,8 @@
   * 아두이노 IDE만을 사용한 온습도 표시
   * web server를 활용한 DH11 온습도 표시
 
+* 외부 접속 web서버 'Ngrok'을 활용한 DH11 온습도 표시
+
 ***
 
 # 실습예제
@@ -571,6 +573,6 @@ void loop(){
 ![image](https://github.com/KimIl0207/Hansei_SW/assets/163997749/c3ba038f-0893-49f9-bfe4-73dfc8567e38)
 
 
-
+***
 
 
