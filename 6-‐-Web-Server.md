@@ -202,6 +202,27 @@ void loop() {
 }
 ```
 
+(출력)
+
+디버깅에 성공하면 시리얼 모니터에 뜨는 IP를 브라우저 주소 입력창에 작성하면 된다.
+
+![image](https://github.com/KimIl0207/Hansei_SW/assets/163997749/d17bc3dd-9e7e-46bb-93c0-bfbcbd5364d8)
+
+> On 일때
+
+![image](https://github.com/KimIl0207/Hansei_SW/assets/163997749/56602e3d-3780-4f33-bba4-445e8aee68c5)
+
+![image](https://github.com/KimIl0207/Hansei_SW/assets/163997749/9834fc99-4953-45f4-a161-d9d44eb4b676)
+
+
+>Off 일때
+
+![image](https://github.com/KimIl0207/Hansei_SW/assets/163997749/3f775f33-abf9-47ca-b3e0-862d9b7aa7a2)
+
+![image](https://github.com/KimIl0207/Hansei_SW/assets/163997749/1ee3a4aa-e994-4292-9c89-95ce9d037abb)
+
+
+
 ***
 
 ## web server를 활용한 활용한 내부 LED 점등2 (2)
@@ -274,6 +295,28 @@ void loop() {
 }
 ```
 
+디버깅에 성공하면 시리얼 모니터에 뜨는 IP를 브라우저 주소 입력창에 작성하면 된다.
+
+![image](https://github.com/KimIl0207/Hansei_SW/assets/163997749/53a1a4c2-98e9-4039-9a67-14d8b5ffda15)
+
+> 연결화면
+
+![image](https://github.com/KimIl0207/Hansei_SW/assets/163997749/c2113cff-1f49-4d88-8c31-d0bb7846d82a)
+
+> On 설정시 모습
+
+![image](https://github.com/KimIl0207/Hansei_SW/assets/163997749/6d6417ce-a497-4eb6-96cf-4586a7b19713)
+
+![image](https://github.com/KimIl0207/Hansei_SW/assets/163997749/3b62df15-faed-4bb3-a8db-a818837a590c)
+
+> Off 설정 시 모습
+
+![image](https://github.com/KimIl0207/Hansei_SW/assets/163997749/38c2d805-88b1-4a6d-bd7f-ea7ccffa98ff)
+
+![image](https://github.com/KimIl0207/Hansei_SW/assets/163997749/ba010a27-5907-46cc-8794-d6b7b4267d00)
+
+
+
 ***
 
 ## web server를 활용한 DH11 온습도 표시 (3)
@@ -321,6 +364,13 @@ void loop() {
   Serial.println(" %");
 }
 ```
+
+컴파일 이후 이런 화면이 출력된다면 성공이다.
+
+> 온습도 센서에 입김을 불었을 때 표시값이 사진처럼 달라지는지 확인해보자
+
+![image](https://github.com/KimIl0207/Hansei_SW/assets/163997749/29106623-1dce-43e7-937c-93c1b410b1c3)
+
 
 ***
 
@@ -505,3 +555,22 @@ void loop(){
 
 }
 ```
+
+시리얼 모니터에서 아래와 같이 IP 주소가 나타난다면 연결 성공!
+
+![image](https://github.com/KimIl0207/Hansei_SW/assets/163997749/c438d063-6396-404e-a04f-47d6f3d622af)
+
+
+해당 값들은 본인의 DH11 센서가 넘겨주는 값을 이미지로 산출해준다.
+
+최대 2초정도의 시간 사이클마다 값이 새로고침 되는 것을 확인 할 수 있었다.
+
+이번에도 역시 입김을 불어 값이 변화하는지 확인해보고 다음과 같이 값이 변화한다면 이번 실습은 모두 성공적으로 마무리 할 수 있다.
+
+
+![image](https://github.com/KimIl0207/Hansei_SW/assets/163997749/c3ba038f-0893-49f9-bfe4-73dfc8567e38)
+
+
+
+
+
