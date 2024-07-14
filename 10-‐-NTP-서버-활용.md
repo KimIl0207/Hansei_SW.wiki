@@ -95,13 +95,13 @@ void loop() {
   display.setTextSize(1);
   display.setTextColor(WHITE);
   display.setCursor(0, 0);
-  display.println("Hello, World!");
+  display.println("Park SH");
 
   // 크기 8의 폰트로 텍스트 표시
   display.setTextSize(2);
   display.setTextColor(WHITE);
   display.setCursor(0, 15);
-  display.println("Hello, World");
+  display.println("202110097");
 
   display.display();
   delay(2000);
@@ -111,11 +111,7 @@ void loop() {
 
 ### 실습결과
 
-
-(해당란에 사진 삽입)
-
-
-코드를 컴파일 하게 되면 위 코드에서 설정한 것과 같이 OLED 화면에 "Hello world"가 뜨는 것을 확인할 수 있다.
+![KakaoTalk_20240714_175253350_01](https://github.com/user-attachments/assets/49379644-15dc-408e-9a66-2bbaa1620f95)
 
 
 ***
@@ -253,7 +249,7 @@ void loop() {
 
 ### 실습결과
 
-(해당란에 사진 삽입)
+![KakaoTalk_20240714_175253350](https://github.com/user-attachments/assets/b89927cf-ce92-4789-9058-40d2ce26948b)
 
 코드를 컴파일 하면 OLED화면에 실시간 시간이 출력되는 것을 확인할 수 있다.
 
