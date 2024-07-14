@@ -60,17 +60,19 @@ void loop() {
 }
 
 ```
-## 실행 결과
-
-* ESP32 보드를 컴퓨터에 연결합니다.
-* Arduino IDE에 소스코드를 컴파일하고 업로드합니다.
-* OLED 디스플레이에 1 크기의 폰트로 "Park SH"가 표시됩니다.
-* 2 크기의 폰트로 "202110097"가 표시됩니다.
-
-![KakaoTalk_20240523_230012870](https://github.com/park-02/My_home/assets/163229907/ce7e248d-3aff-4a5a-b865-6703b3a08384)
-
 
 # 실습[2]
+## 실습내용
+* 이번 실습은 현재 시간을 NTP서버에서 받아와 OLED에 표시하는 디지털시계를 구현하는 실습입니다.
+
+## 준비물
+*  ESP32, ESP32 확장실드, OLED 디스플레이
+
+![124124](https://github.com/park-02/My_home/assets/163229907/a0cc0836-13fa-4e14-b921-14334b0c33f9)
+
+## 회로 연결
+
+![image](https://github.com/park-02/My_home/assets/163229907/63820f54-36c4-41b4-afdb-09663a0a7509)
 
 ## 소스코드
 
