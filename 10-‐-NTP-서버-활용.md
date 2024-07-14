@@ -64,8 +64,6 @@
 
 코드
 
-``` C
-
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
 
@@ -95,26 +93,27 @@ void loop() {
   display.setTextSize(1);
   display.setTextColor(WHITE);
   display.setCursor(0, 0);
-  display.println("Park SH");
+  display.println("Hello, World!");
 
   // 크기 8의 폰트로 텍스트 표시
   display.setTextSize(2);
   display.setTextColor(WHITE);
   display.setCursor(0, 15);
-  display.println("202110097");
+  display.println("Hello, World");
 
   display.display();
   delay(2000);
 }
 
-```
-
 ## 실행 결과
 
 * ESP32 보드를 컴퓨터에 연결합니다.
 * Arduino IDE에 소스코드를 컴파일하고 업로드합니다.
-* OLED 디스플레이에 1 크기의 폰트로 "Park SH"가 표시됩니다. (하단 loop 코드에서 display.println(" (표시할 내용) "); 을 수정)
-* OLED 디스플레이에 2 크기의 폰트로 "202110097"가 표시됩니다. (하단 loop 코드에서 display.println(" (표시할 내용) "); 을 수정)
+
+> 출력값 변경을 원할 시 (void loop 코드에서 display.println(" 출력할 내용 "); 을 수정)
+ 
+* OLED 디스플레이에 1 크기의 폰트로 "Hello, World!"가 표시됩니다.
+* OLED 디스플레이에 2 크기의 폰트로 "Hello, World"가 표시됩니다.
 
 ![KakaoTalk_20240714_175253350_01](https://github.com/user-attachments/assets/49379644-15dc-408e-9a66-2bbaa1620f95)
 
