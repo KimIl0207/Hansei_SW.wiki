@@ -259,8 +259,8 @@ void loop() {
 
 ### 실습결과
 
-![KakaoTalk_20240714_175253350](https://github.com/user-attachments/assets/b89927cf-ce92-4789-9058-40d2ce26948b)
+<img src="https://github.com/user-attachments/assets/951d2948-dbc3-45fb-92d0-497972ca245c" width="480" height="480"/>
 
-코드를 컴파일 하면 OLED화면에 실시간 시간이 출력되는 것을 확인할 수 있다.
+코드를 컴파일 하면 OLED화면에 실시간으로 시간이 출력되는 것을 확인할 수 있다.
 
 
