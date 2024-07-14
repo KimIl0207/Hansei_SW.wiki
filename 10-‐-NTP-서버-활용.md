@@ -43,6 +43,8 @@
 
 3. 예약된 작업의 실행불가 상황 방지
 
+***
+
 ## 실습[1]
 
 ### OLED 디스플레이에 문자를 출력
@@ -51,11 +53,14 @@
 
 ![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/9f56d8e8-d6d8-4027-939b-8fa6904f5b5a)
 
+***
 
 > 보드 연결법
 
 ![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/1f6b67c3-f177-4227-8057-c68ec6e5cd2b)
 
+
+***
 
 
 > 실습에 앞서 Adafruit_SSD1306 라이브러리와 Adafruit_GFX 라이브러리 두 가지 라이브러리를 검색 후 설치해주자 
@@ -129,14 +134,19 @@ void loop() {
 
 ### NTP 정보를 활용하여 디지털 시계 구현
 
+***
+
 > 이번 실습의 준비물 ( 바로 이전 실습과 동일하다.)
 
 ![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/9f56d8e8-d6d8-4027-939b-8fa6904f5b5a)
 
+***
 
 > 보드 연결법
 
 ![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/1f6b67c3-f177-4227-8057-c68ec6e5cd2b)
+
+***
 
 
 코드
