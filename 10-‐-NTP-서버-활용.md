@@ -64,6 +64,8 @@
 
 코드
 
+```C
+
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
 
@@ -104,6 +106,7 @@ void loop() {
   display.display();
   delay(2000);
 }
+```
 
 ## 실행 결과
 
