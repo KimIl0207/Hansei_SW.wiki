@@ -62,7 +62,8 @@
 
 ![image](https://github.com/SeongJJ02/24-Smart_Device_Practice/assets/163997749/a1d34cbf-4da6-4b23-874e-18b4bba345f3)
 
-코드
+
+> 코드
 
 ```C
 
@@ -113,17 +114,19 @@ void loop() {
 * ESP32 보드를 컴퓨터에 연결합니다.
 * Arduino IDE에 소스코드를 컴파일하고 업로드합니다.
 
-> 출력값 변경을 원할 시 (void loop 코드에서 display.println(" 출력할 내용 "); 을 수정)
+> 디스플레이 출력값 변경을 원할 시 void loop 코드에서 display.println(" **출력할 내용** "); 을 수정하면 된다.
  
 * OLED 디스플레이에 1 크기의 폰트로 "Hello, World!"가 표시됩니다.
 * OLED 디스플레이에 2 크기의 폰트로 "Hello, World"가 표시됩니다.
 
-![KakaoTalk_20240714_175253350_01](https://github.com/user-attachments/assets/49379644-15dc-408e-9a66-2bbaa1620f95)
+<img src="https://github.com/user-attachments/assets/e52c9b12-f43a-43a4-8efe-68ee772f9005" width="700" height="480"/>
+
 
 
 ***
 
 ## 실습[2]
+
 ### NTP 정보를 활용하여 디지털 시계 구현
 
 > 이번 실습의 준비물 ( 바로 이전 실습과 동일하다.)
