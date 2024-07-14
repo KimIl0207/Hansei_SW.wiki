@@ -34,3 +34,39 @@ Firebase는 구글에서 제공하는 모바일 및 웹 애플리케이션 개�
 * 이외에도 머신러닝, 원격 구성, 테스트 랩, A/B테스트 등 다양한 도구 제공
 
 등의 기능들이 있다. (원문 - chatGPT 답변)
+
+# Firebase 프로젝트 세팅
+이제 Firebase 이용을 위해 프로젝트를 생성해보자.   
+
+1. [Firebase 콘솔](https://console.firebase.google.com/)에서 구글 아이디로 로그인을 하자. 그 후 "프로젝트 만들기" 버튼을 누른다.
+![스크린샷 2024-05-21 143506](https://github.com/KimIl0207/SmartDevice/assets/163235003/58618a00-eafd-4b00-aef0-df9a38b9fe76)   
+
+2. 프로젝트 이름을 입력 후 안내에 따라서 계속 진행한다.
+![스크린샷 2024-05-21 143533](https://github.com/KimIl0207/SmartDevice/assets/163235003/a07e5ab8-9115-45d8-9a09-0a92facdab9b)   
+![스크린샷 2024-05-21 143544](https://github.com/KimIl0207/SmartDevice/assets/163235003/1cbda9a4-4b46-4b5d-8c1e-79727e1b199b)   
+
+3. "빌드 - Realtime Database" 로 이동 후 "데이터베이스 만들기" 버튼을 클릭
+![스크린샷 2024-05-21 144616](https://github.com/KimIl0207/SmartDevice/assets/163235003/6ddd488d-1310-491f-81ab-c56bda134154)
+![스크린샷 2024-05-21 144626](https://github.com/KimIl0207/SmartDevice/assets/163235003/a2808ca9-0a17-4908-95fe-bfcf5e0ea960)   
+
+4. 데이터베이스 서버 위치 설정 및 테스트 모드로 사용 설정을 해주자.
+![스크린샷 2024-05-21 144728](https://github.com/KimIl0207/SmartDevice/assets/163235003/09bc0fb5-e425-4b07-a570-8dc991763e14)   
+![스크린샷 2024-05-21 144735](https://github.com/KimIl0207/SmartDevice/assets/163235003/d7400c30-9aca-4228-b320-a07572b04620)   
+
+5. 데이터베이스 URL을 복사해서 어디 한 곳에 따로 적어두고, 2번째 사진처럼 읽기, 쓰기 규칙을 설정해준다.
+![스크린샷 2024-05-21 144747](https://github.com/KimIl0207/SmartDevice/assets/163235003/d3808889-2672-4551-9c51-1618cfe5ead7)
+![스크린샷 2024-05-21 144900](https://github.com/KimIl0207/SmartDevice/assets/163235003/e0f762d3-746d-4389-ac45-75b378b597b9)   
+
+6. Firebase 콘솔의 "빌드 - Authentication"으로 가서 "시작하기" 버튼을 눌러주자.
+![스크린샷 2024-05-21 144927](https://github.com/KimIl0207/SmartDevice/assets/163235003/a613a500-0850-45b2-98ea-22438b38a6e0)
+![스크린샷 2024-05-21 144952](https://github.com/KimIl0207/SmartDevice/assets/163235003/6778a18d-5794-413a-a40e-297419655a4a)
+
+7. 로그인 방법을 "익명" 방식으로 들어가서 사용 설정을 On 해준 후 저장 클릭
+![스크린샷 2024-05-21 145011](https://github.com/KimIl0207/SmartDevice/assets/163235003/ed2dbcc7-fac4-45e0-b57c-6faffcceb33a)
+![스크린샷 2024-05-21 145025](https://github.com/KimIl0207/SmartDevice/assets/163235003/703fb7a5-4c62-4c05-b83b-0c1929455ec4)   
+
+8. 프로젝트 설정으로 이동하여 일반 탭에 있는 웹 API키를 복사해두자.
+![스크린샷 2024-05-21 145048](https://github.com/KimIl0207/SmartDevice/assets/163235003/be499700-9d80-485b-8171-d14e00931292)
+![스크린샷 2024-05-21 145103](https://github.com/KimIl0207/SmartDevice/assets/163235003/9a818a9d-525c-4016-bf60-e58b16b4dc29)   
+
+이렇게 하면 프로젝트 세팅 완료다.
