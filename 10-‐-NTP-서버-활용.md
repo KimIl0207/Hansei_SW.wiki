@@ -109,7 +109,12 @@ void loop() {
 
 ```
 
-### 실습결과
+## 실행 결과
+
+* ESP32 보드를 컴퓨터에 연결합니다.
+* Arduino IDE에 소스코드를 컴파일하고 업로드합니다.
+* OLED 디스플레이에 1 크기의 폰트로 "Park SH"가 표시됩니다.
+* 2 크기의 폰트로 "202110097"가 표시됩니다.
 
 ![KakaoTalk_20240714_175253350_01](https://github.com/user-attachments/assets/49379644-15dc-408e-9a66-2bbaa1620f95)
 
