@@ -1,4 +1,21 @@
 # 실습[1]
+## 실습 내용
+* 이번 실습은 OLED 디스플레이에 텍스트를 출력하는 실습입니다.
+
+## 준비물
+*  ESP32, ESP32 확장 실드, OLED 디스플레이
+
+![124124](https://github.com/park-02/My_home/assets/163229907/a0cc0836-13fa-4e14-b921-14334b0c33f9)
+
+## 회로 연결
+
+![image](https://github.com/park-02/My_home/assets/163229907/63820f54-36c4-41b4-afdb-09663a0a7509)
+
+## 라이브러리 설치
+* "Adafruit_SSD1306" 라이브러리와 "Adafruit_GFX" 라이브러리를 설치합니다.
+
+![image](https://github.com/park-02/My_home/assets/163229907/e1d90544-fa18-4a13-8e78-7b428686f93a)
+
 
 ```ruby
 #include <Adafruit_GFX.h>
